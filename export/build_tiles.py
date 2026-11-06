@@ -31,11 +31,11 @@ FIELDS = ["municipality", "address", "zone", "method", "selected_by",
           "front_setback_m", "side_setback_m", "rear_setback_m",
           "buildable_width_m", "building_depth_m",
           "footprint_sqft", "storeys", "n_units_main", "detached_unit",
-          "detached_unit_sqft", "n_units", "max_units_zoned"]
+          "detached_unit_sqft", "n_units", "max_units_zoned", "n_units_apt"]
 TENTHS = ["frontage_m", "depth_m", "buildable_width_m", "building_depth_m",
           "front_setback_m", "side_setback_m", "rear_setback_m"]
 WHOLE = ["area_m2", "footprint_sqft", "detached_unit_sqft",
-         "storeys", "n_units_main", "n_units", "max_units_zoned"]
+         "storeys", "n_units_main", "n_units", "max_units_zoned", "n_units_apt"]
 BOOLS = ["detached_unit"]
 
 MINZOOM, MAXZOOM = 10, 15     # a regional overview, not a parcel-detail tool
@@ -77,6 +77,10 @@ def main():
         g[c] = as_int(g[c])
     for c in BOOLS:
         g[c] = g[c].fillna(False).astype(bool).astype("int32")
+    # Major-street apartments are Toronto only and on a few percent of its lots. A null is
+    # simply absent from a tile, so writing 0 as null keeps the field off every other parcel
+    # -- Toronto's file has about 4 MiB to spare.
+    g["n_units_apt"] = [None if not v else v for v in g.n_units_apt]
 
     index = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -88,8 +92,13 @@ def main():
             # total_bounds, not a unary_union envelope: unioning 150,000 polygons to
             # find a bounding box takes minutes and tells you nothing extra.
             b = part.to_crs(4326).total_bounds
+            apt = int(pd.to_numeric(part.n_units_apt).fillna(0).sum())
             index.append({"name": muni, "slug": s, "parcels": int(len(part)),
                           "units": int(part.n_units.sum()),
+                          # n_units_main includes the apartment where one wins
+                          "multiplex": int(part.n_units_main.sum()) - apt,
+                          "garden_suites": int(part.detached_unit.sum()),
+                          "major_street_apts": apt,
                           "bounds": [round(float(x), 4) for x in b]})
             log(f"  {muni:<14} {len(part):>7,} parcels  {mb:5.1f} MiB")
 

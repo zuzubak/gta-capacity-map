@@ -79,6 +79,7 @@
     ["footprint_sqft", "Floor plate (sq ft)"],
     ["storeys", "Storeys"],
     ["n_units_main", "Units in main building"],
+    ["n_units_apt", "Of which a major-street apartment"],
     ["detached_unit", "Detached unit fits"],
     ["detached_unit_sqft", "Detached unit (sq ft)"],
     ["n_units", "Units total"],
@@ -110,13 +111,24 @@
     document.getElementById("panel").hidden = false;
   }
 
+  // Units by what builds them: the main-building multiplex, a garden suite or other
+  // detached unit beside it, or (Toronto only) a small apartment building on a major street.
+  const KINDS = [["multiplex", "Multiplex"], ["garden_suites", "Garden suites"],
+                 ["major_street_apts", "Major-street apts"]];
+
   function renderTally() {
+    const n = (v) => (v || 0).toLocaleString();
     const tb = document.querySelector("#tally tbody");
     const total = index.reduce((a, r) => a + r.units, 0);
     tb.innerHTML = index.map((r) =>
-      "<tr><td>" + r.name + "</td><td class='n'>" + r.units.toLocaleString() + "</td></tr>"
-    ).join("") + "<tr class='tot'><td>Total</td><td class='n'>" +
-      total.toLocaleString() + "</td></tr>";
+      "<tr title='" + KINDS.map(([k, l]) => l + " " + n(r[k])).join(" · ") + "'><td>" +
+      r.name + "</td><td class='n'>" + n(r.units) + "</td></tr>"
+    ).join("") + "<tr class='tot'><td>Total</td><td class='n'>" + n(total) + "</td></tr>";
+    const kb = document.querySelector("#tally-kind tbody");
+    kb.innerHTML = KINDS.map(([k, l]) =>
+      "<tr><td>" + l + "</td><td class='n'>" + n(index.reduce((a, r) => a + (r[k] || 0), 0)) +
+      "</td></tr>").join("") +
+      "<tr class='tot'><td>Total</td><td class='n'>" + n(total) + "</td></tr>";
   }
 
   function basemap() {

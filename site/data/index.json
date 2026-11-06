@@ -3,7 +3,10 @@
   "name": "Toronto",
   "slug": "toronto",
   "parcels": 437304,
-  "units": 2198372,
+  "units": 2281574,
+  "multiplex": 1761992,
+  "garden_suites": 334653,
+  "major_street_apts": 184929,
   "bounds": [
    -79.6261,
    43.5862,
@@ -16,6 +19,9 @@
   "slug": "mississauga",
   "parcels": 138818,
   "units": 565537,
+  "multiplex": 461280,
+  "garden_suites": 104257,
+  "major_street_apts": 0,
   "bounds": [
    -79.7971,
    43.4997,
@@ -28,6 +34,9 @@
   "slug": "brampton",
   "parcels": 122010,
   "units": 448237,
+  "multiplex": 342597,
+  "garden_suites": 105640,
+  "major_street_apts": 0,
   "bounds": [
    -79.8654,
    43.6135,
@@ -40,6 +49,9 @@
   "slug": "vaughan",
   "parcels": 84595,
   "units": 265220,
+  "multiplex": 204996,
+  "garden_suites": 60224,
+  "major_street_apts": 0,
   "bounds": [
    -79.6842,
    43.7585,
@@ -52,6 +64,9 @@
   "slug": "markham",
   "parcels": 65399,
   "units": 221863,
+  "multiplex": 168105,
+  "garden_suites": 53758,
+  "major_street_apts": 0,
   "bounds": [
    -79.4278,
    43.7989,
@@ -64,6 +79,9 @@
   "slug": "barrie",
   "parcels": 45399,
   "units": 195246,
+  "multiplex": 159208,
+  "garden_suites": 36038,
+  "major_street_apts": 0,
   "bounds": [
    -79.7453,
    44.2987,
@@ -76,6 +94,9 @@
   "slug": "richmond-hill",
   "parcels": 42617,
   "units": 172656,
+  "multiplex": 139224,
+  "garden_suites": 33432,
+  "major_street_apts": 0,
   "bounds": [
    -79.4849,
    43.8325,
@@ -88,6 +109,9 @@
   "slug": "oshawa",
   "parcels": 48785,
   "units": 169441,
+  "multiplex": 129312,
+  "garden_suites": 40129,
+  "major_street_apts": 0,
   "bounds": [
    -78.9334,
    43.8542,
@@ -100,6 +124,9 @@
   "slug": "ajax",
   "parcels": 32457,
   "units": 139302,
+  "multiplex": 113652,
+  "garden_suites": 25650,
+  "major_street_apts": 0,
   "bounds": [
    -79.0782,
    43.8183,
@@ -112,6 +139,9 @@
   "slug": "whitby",
   "parcels": 35873,
   "units": 124447,
+  "multiplex": 94025,
+  "garden_suites": 30422,
+  "major_street_apts": 0,
   "bounds": [
    -78.9972,
    43.8447,
@@ -124,6 +154,9 @@
   "slug": "pickering",
   "parcels": 19482,
   "units": 67161,
+  "multiplex": 50684,
+  "garden_suites": 16477,
+  "major_street_apts": 0,
   "bounds": [
    -79.1876,
    43.7952,
