@@ -85,6 +85,7 @@
     ["n_units", "Units total"],
     ["max_units_zoned", "Zoned maximum"],
     ["method", "Method"],
+    ["rule_note", "Standards used"],
     ["selected_by", "Residential by"],
   ];
 

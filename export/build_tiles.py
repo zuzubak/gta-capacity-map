@@ -26,7 +26,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # greenbelt and orm are out of the tiles: they drive the model (Whitby and Pickering are
 # cut to one unit on the Moraine, Ajax to none in the Greenbelt) but they are not worth a
 # panel row. They stay in region_model.csv.
-FIELDS = ["municipality", "address", "zone", "method", "selected_by",
+# rule_note: whose standards the parcel was modelled on -- its own zone's, a sibling zone's
+# where Mathew's row is partial, or the representative zone's. Absent on Toronto.
+FIELDS = ["municipality", "address", "zone", "method", "rule_note", "selected_by",
           "frontage_m", "depth_m", "area_m2",
           "front_setback_m", "side_setback_m", "rear_setback_m",
           "buildable_width_m", "building_depth_m",
