@@ -3,10 +3,10 @@
   "name": "Toronto",
   "slug": "toronto",
   "parcels": 437304,
-  "units": 2274004,
-  "multiplex": 1775150,
-  "garden_suites": 337224,
-  "major_street_apts": 161630,
+  "units": 2262282,
+  "multiplex": 1771138,
+  "garden_suites": 336544,
+  "major_street_apts": 154600,
   "bounds": [
    -79.6261,
    43.5862,
@@ -32,16 +32,16 @@
  {
   "name": "Brampton",
   "slug": "brampton",
-  "parcels": 122010,
-  "units": 342597,
-  "multiplex": 236957,
-  "garden_suites": 105640,
+  "parcels": 145733,
+  "units": 389661,
+  "multiplex": 271514,
+  "garden_suites": 118147,
   "major_street_apts": 0,
   "bounds": [
-   -79.8654,
-   43.6135,
-   -79.6534,
-   43.8168
+   -79.8667,
+   43.6214,
+   -79.6477,
+   43.8438
   ]
  },
  {
@@ -105,6 +105,21 @@
   ]
  },
  {
+  "name": "Whitby",
+  "slug": "whitby",
+  "parcels": 42124,
+  "units": 139686,
+  "multiplex": 105872,
+  "garden_suites": 33814,
+  "major_street_apts": 0,
+  "bounds": [
+   -79.0179,
+   43.849,
+   -78.8942,
+   44.0203
+  ]
+ },
+ {
   "name": "Oshawa",
   "slug": "oshawa",
   "parcels": 47778,
@@ -117,21 +132,6 @@
    43.8542,
    -78.8022,
    44.0364
-  ]
- },
- {
-  "name": "Whitby",
-  "slug": "whitby",
-  "parcels": 35873,
-  "units": 124447,
-  "multiplex": 94025,
-  "garden_suites": 30422,
-  "major_street_apts": 0,
-  "bounds": [
-   -78.9972,
-   43.8447,
-   -78.8929,
-   44.0203
   ]
  },
  {

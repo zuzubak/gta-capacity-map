@@ -16,10 +16,13 @@ Toronto the coarse way as well put it 29% low, which is the best measure we have
 much the coarse method misses.
 
 Residential parcels are selected by real zoning where a layer exists — Toronto, Ajax,
-Barrie, Mississauga, Oshawa and Vaughan — and by a lot-shape filter for the five that
-publish no zone geometry: Brampton, Markham, Richmond Hill, Whitby and Pickering. Each
-parcel carries `selected_by` saying which. Zoning finds materially more parcels than the
-shape filter does (Mississauga 138,818 against 99,667), so those five are understated.
+Barrie, Mississauga, Oshawa and Vaughan. Brampton and Whitby have no zone layer, but their
+parcels carry a zone code, which selects them too. Whitby parcels whose code can't be
+placed as a house zone or not (about 4,000) fall back to the lot-shape filter. Markham,
+Richmond Hill and Pickering are selected by lot shape. Each parcel carries `selected_by`
+saying which. Zoning finds materially more parcels than the
+shape filter does (Mississauga 138,818 against 99,667; Brampton 145,733 against 122,010),
+so the three still on lot shape are understated.
 
 Not modelled for the ten: conversion of existing buildings, which in Toronto carries most
 lots, zone-by-zone standards within a municipality, party walls, and front-yard averaging.
